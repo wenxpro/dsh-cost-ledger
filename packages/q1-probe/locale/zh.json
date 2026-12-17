@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Q-1 边界探针",
+    "description": "在轮次边界调用 select()，判定选择是否作用于下一回合首个 step。"
+  }
+}

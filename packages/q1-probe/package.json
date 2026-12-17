@@ -1,0 +1,10 @@
+{
+  "name": "@local/dsh-q1-probe",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Q-1 experiment: does select() at a turn boundary reach the next turn's first step?",
+  "exports": { ".": "./index.js", "./locale/*.json": "./locale/*.json" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "files": ["index.js", "cordis.patch.yml", "locale/*.json"]
+}

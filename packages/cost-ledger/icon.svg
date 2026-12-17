@@ -1,0 +1,19 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cl-page" x1="8" y1="5" x2="25" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34D3B8" />
+      <stop offset="1" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="cl-coin" x1="20.5" y1="18.5" x2="31.5" y2="29.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBBF24" />
+      <stop offset="1" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+  <path d="M8 7C8 5.89543 8.89543 5 10 5H20.5L25 9.5V27.8L22.25 25.9L19.5 27.8L16.75 25.9L14 27.8L11.25 25.9L8 27.8V7Z" fill="url(#cl-page)" />
+  <path d="M20.5 5L25 9.5H21.5C20.9477 9.5 20.5 9.05228 20.5 8.5V5Z" fill="#A7F3D0" fill-opacity=".85" />
+  <path d="M11.5 12.5H19.5" stroke="#FFFFFF" stroke-opacity=".95" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M11.5 16.5H17.5" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M11.5 20.5H15.5" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="1.8" stroke-linecap="round" />
+  <circle cx="26" cy="24" r="6.2" fill="url(#cl-coin)" stroke="#FFFFFF" stroke-width="1.8" />
+  <path d="M26 20.8V27.2M23.9 22.3C24.3 21.6 25.1 21.3 26 21.3C27 21.3 27.7 21.8 27.7 22.5C27.7 23.4 26.8 23.7 26 24C25.2 24.3 24.3 24.6 24.3 25.5C24.3 26.2 25 26.7 26 26.7C26.9 26.7 27.6 26.4 28.1 25.8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+</svg>

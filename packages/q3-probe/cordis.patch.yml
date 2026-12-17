@@ -1,0 +1,7 @@
+# Q-3 探针：小时桶写入成本。
+# 安装后在 profile 里以 q3-probe 这一行出现；结果写入工作区的 .spike/（已 gitignore）。
+- insert:
+    - id: q3-probe
+      name: '@local/dsh-q3-probe'
+      config:
+        outFile: /workspace/dsh-cost-ledger/.spike/q3-hours-bucket.jsonl

@@ -1,0 +1,91 @@
+# 通用模型目录示例（models.yaml）
+#
+# 配合宿主 provider 配置使用：
+#   1) 先在宿主 llm-pi-ai（或其它 LLM 适配器）里声明 provider=acme、baseURL、
+#      apiKeyEnv 与模型（acme-large-v2 / acme-mini）；本文件不保存密钥。
+#   2) 在 cost-ledger 配置里设置 catalogFile 指向本文件（支持 ~ 与相对/绝对路径）。
+#   3) 价格单位：v1 固定为 USD / 1M tokens；缺价不会被当作 0，会按未计价报出。
+#
+# 自动选择：routing.roles.<role>.rules 按 when 条件命中，order 即优先级（不按价格重排）。
+# 固定选择：routing.policy.mode: locked + lock（也可由面板写 policy.mode/lock 热更新，
+#           profile 里的显式 policy 覆盖本文件默认值）。
+version: 1
+
+models:
+  acme/large:
+    provider: acme
+    model: acme-large-v2
+    label: Acme Large
+    pricing:
+      rates:
+        input: 2.0
+        output: 8.0
+        cacheRead: 0.2
+        cacheWrite: 2.5
+      # 时段覆盖最后应用（在阶梯价之后）；未写的维度继承 rates。
+      windows:
+        peak:
+          input: 4.0
+          output: 16.0
+          cacheRead: 0.4
+          cacheWrite: 5.0
+      # 阶梯：达到阈值后按「累计覆盖」生效，直到下一档。
+      tiers:
+        - promptTokensAtLeast: 200001
+          rates:
+            input: 4.0
+            output: 16.0
+      # 非 token 计量（USD / 次；键：call.* / page.* / char.* / hour.* / image.*）
+      external:
+        call.search: 0.01
+      # 倍率修饰项；when 可用 batch/speed/residency/window 等条件。
+      modifiers:
+        - name: batch
+          factor: 0.5
+          when:
+            batch: true
+
+  acme/mini:
+    provider: acme
+    model: acme-mini
+    label: Acme Mini
+    pricing:
+      rates:
+        input: 0.2
+        output: 0.8
+        cacheRead: 0.02
+        cacheWrite: 0
+
+routing:
+  baseline: acme/large
+  roles:
+    execute:
+      # 规则引用多条不同 provider/model 路线时必须显式确认（与现有偏好校验一致）。
+      qualityFloor:
+        attested: true
+      rules:
+        - when:
+            window: offPeak
+          order:
+            - acme/large
+            - acme/mini
+        - when:
+            window: peak
+          order:
+            - acme/mini
+            - acme/large
+  policy:
+    mode: auto
+    lock:
+      execute: acme/large
+
+accounts:
+  - id: acme
+    providers:
+      - acme
+    pools:
+      - id: acme-pro
+        kind: subscription
+        covers:
+          - acme-large-v2
+        periodEnd: '2027-01-15T00:00:00Z'

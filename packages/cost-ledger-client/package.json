@@ -1,0 +1,38 @@
+{
+  "name": "@wenxpro/dsh-cost-ledger-client",
+  "version": "0.1.0",
+  "description": "Cost ledger settings panel for the DSH web client.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wenxpro/dsh-cost-ledger.git"
+  },
+  "homepage": "https://github.com/wenxpro/dsh-cost-ledger",
+  "bugs": {
+    "url": "https://github.com/wenxpro/dsh-cost-ledger/issues"
+  },
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.4.0-0"
+  },
+  "files": [
+    "lib",
+    "icon.svg"
+  ],
+  "icon": "./icon.svg"
+}

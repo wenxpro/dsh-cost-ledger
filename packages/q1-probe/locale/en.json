@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Q-1 boundary probe",
+    "description": "Calls select() at a turn boundary and checks whether it reaches the next turn's first step."
+  }
+}

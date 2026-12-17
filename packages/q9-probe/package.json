@@ -1,0 +1,10 @@
+{
+  "name": "@local/dsh-q9-probe",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Q-9 probe: verifies read-only access to historical session logs for backfill.",
+  "exports": { ".": "./index.js" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "files": ["index.js", "cordis.patch.yml"]
+}

@@ -1,0 +1,30 @@
+{
+  "_meta": {
+    "source": "https://api-docs.deepseek.com/quick_start/pricing（额度）+ 宿主目录 deepseek.json（单价）",
+    "provider": "deepseek-account",
+    "aliases": [],
+    "fetchedAt": "2026-12-02T19:45:49.379Z",
+    "modelCount": 2,
+    "droppedRows": 0,
+    "peakModels": 0,
+    "note": "由 scripts/sync-official-prices.mjs 从官方定价页生成，勿手改；要改请改脚本"
+  },
+  "providers": {
+    "deepseek-account": {
+      "models": {
+        "deepseek-flash": {
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.006,
+          "cacheWrite": 0
+        },
+        "deepseek-v4-pro": {
+          "input": 1.32,
+          "output": 3.96,
+          "cacheRead": 0.044,
+          "cacheWrite": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "M0 observation probe",
+    "description": "Records committed session events to verify the subscription seam (spike; no routing)."
+  }
+}

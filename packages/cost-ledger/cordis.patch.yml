@@ -1,0 +1,16 @@
+# 把 cost-ledger 插入宿主运行时。
+#
+# 默认 dryRun: true（只计价、不写 storage），安装后不会悄悄产生账本数据；
+# 确认价表与路由后，在 profile 的 cost-ledger 覆盖配置里改为 false。
+# 任意 provider 的模型/价格/选路可在 catalogFile 指向的 models.yaml 中声明。
+- insert:
+    - id: cost-ledger
+      name: '@wenxpro/dsh-cost-ledger'
+      config:
+        enabled: true
+        dryRun: true
+        batchSize: 64
+        flushIntervalMs: 5000
+        logEvery: 500
+    - id: cost-ledger-client
+      name: '@wenxpro/dsh-cost-ledger-client'

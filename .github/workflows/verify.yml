@@ -1,0 +1,86 @@
+name: verify
+
+# 提交前必须过的全部检查。
+# 只读：不写仓库、不改文档、不碰用户目录。
+#
+# 四层：
+#   docs  结构一致性（链接/锚点/ID/参数单点）
+#   lint  代码规范（ESLint 正确性规则）
+#   test  单元测试 + 客户端/端到端
+#   facts 数字一致性（索引计数、ADR 状态分布、测试项数）
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: 文档结构
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 安装 tzdata
+        run: python3 -m pip install --quiet --disable-pip-version-check tzdata
+      - name: check-docs
+        run: python3 scripts/check-docs.py
+      - name: R-1 参考实现自检
+        run: python3 scripts/r1_reference.py > /dev/null
+      - name: R-1 夹具与参考实现一致
+        run: python3 scripts/check-r1-fixture.py
+
+  test:
+    name: 单元测试
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 安装依赖
+        working-directory: packages/cost-ledger
+        run: npm ci --no-audit --no-fund
+      - name: 代码规范（ESLint）
+        working-directory: packages/cost-ledger
+        run: npm run lint
+      - name: 全量测试
+        working-directory: packages/cost-ledger
+        # TAP reporter 输出 "# tests N" 与 "# pass N"，便于后续核对
+        run: node --test --test-reporter=tap | tee /tmp/test.tap
+      - name: 端到端（固定 fixture，不依赖用户目录）
+        working-directory: .
+        run: node scripts/e2e-fixed.mjs
+      - name: 保存 TAP 结果
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: /tmp/test.tap
+          retention-days: 7
+
+  facts:
+    name: 数字一致性
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 取回测试结果
+        uses: actions/download-artifact@v4
+        with:
+          name: test-results
+          path: /tmp
+      - name: 核对文档里的计数与实际一致
+        # TEST_COUNT 从测试产物里读，不让文档自己证明自己
+        run: |
+          COUNT=$(grep -m1 '^# tests ' /tmp/test.tap | awk '{print $3}')
+          echo "实际测试项数: $COUNT"
+          TEST_COUNT="$COUNT" node scripts/check-facts.mjs

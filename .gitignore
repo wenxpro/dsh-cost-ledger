@@ -1,0 +1,17 @@
+node_modules/
+*.log
+.DS_Store
+.env
+.env.*
+__pycache__/
+*.pyc
+.spike/
+# 由 scripts/export-real-usage.py 生成的真实 usage 快照（含会话 id，不入库）
+.real-usage.json
+# 截图与生成预览页不入库（证据文档只保留文字结论与复现方式）
+docs/**/*.png
+docs/**/*.jpeg
+docs/**/*.jpg
+docs/**/*.webp
+docs/**/*.gif
+docs/**/preview-*.html

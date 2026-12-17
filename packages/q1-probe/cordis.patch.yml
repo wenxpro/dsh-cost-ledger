@@ -1,0 +1,15 @@
+- insert:
+    - id: q1-probe
+      name: '@local/dsh-q1-probe'
+      config:
+        outFile: /workspace/dsh-cost-ledger/.spike/q1-turn-stopping.jsonl
+        # 场景：'cross-model'（glm → hy4）| 'steering'（select + steer）
+        scenario: cross-model
+        # 挂载点：'turn-stopping' | 'turn-end'（后者实测 append 重入，保留用于复现）
+        mount: turn-stopping
+        selfTest: true
+- id: agent-default-model
+  config:
+    provider: commandcode
+    model: z-ai/glm-5.3-flash
+    reasoningEffort: low

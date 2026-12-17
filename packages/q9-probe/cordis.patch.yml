@@ -1,0 +1,7 @@
+# Q-9 探针：只读枚举历史会话，验证回填可行性。
+- insert:
+    - id: q9-probe
+      name: '@local/dsh-q9-probe'
+      config:
+        outFile: /workspace/dsh-cost-ledger/.spike/q9-backfill.jsonl
+        limit: 8

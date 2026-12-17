@@ -1,0 +1,54 @@
+{
+  "name": "@wenxpro/dsh-cost-ledger",
+  "version": "0.1.0",
+  "description": "DSH cost ledger: generic model catalog, pricing snapshots, cost ledger, and routing policy.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wenxpro/dsh-cost-ledger.git"
+  },
+  "homepage": "https://github.com/wenxpro/dsh-cost-ledger",
+  "bugs": {
+    "url": "https://github.com/wenxpro/dsh-cost-ledger/issues"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./domain": "./src/domain/index.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.4.0-0"
+  },
+  "files": [
+    "src",
+    "cordis.patch.yml",
+    "icon.svg",
+    "prices",
+    "models.example.yaml"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/dsh-storage-domain": "^0.2.2-rc.5",
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "cd ../.. && packages/cost-ledger/node_modules/.bin/eslint --config eslint.config.mjs packages/cost-ledger/src packages/cost-ledger/test packages/cost-ledger-client scripts eslint.config.mjs",
+    "check": "npm run lint && npm test"
+  },
+  "icon": "./icon.svg"
+}

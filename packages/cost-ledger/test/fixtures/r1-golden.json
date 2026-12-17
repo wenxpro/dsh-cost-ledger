@@ -1,0 +1,358 @@
+{
+  "note": "由 scripts/r1_reference.py 生成，勿手改。R-1 黄金向量与非法配置。",
+  "configs": {
+    "E": {
+      "tz": "Asia/Shanghai",
+      "offPeak": [
+        {
+          "days": [
+            "SU",
+            "MO",
+            "TU",
+            "WE",
+            "TH",
+            "FR"
+          ],
+          "from": "22:00",
+          "to": "08:00"
+        },
+        {
+          "days": [
+            "SA",
+            "SU"
+          ],
+          "allDay": true
+        }
+      ],
+      "desc": "上海：周日至周五夜 22:00–次日 08:00 + 周六周日全天"
+    },
+    "F": {
+      "tz": "Europe/Berlin",
+      "offPeak": [
+        {
+          "days": [
+            "SA"
+          ],
+          "from": "22:00",
+          "to": "08:00"
+        }
+      ],
+      "desc": "柏林：仅周六夜 22:00–周日 08:00（用来触碰 DST 切换）"
+    }
+  },
+  "vectors": [
+    {
+      "n": 1,
+      "config": "E",
+      "utc": "2026-12-04T13:59Z",
+      "local": "2026-12-04 Fri 21:59 CST",
+      "expected": "peak",
+      "note": "周五 22:00 之前"
+    },
+    {
+      "n": 2,
+      "config": "E",
+      "utc": "2026-12-04T14:00Z",
+      "local": "2026-12-04 Fri 22:00 CST",
+      "expected": "offPeak",
+      "note": "窗口起点，含"
+    },
+    {
+      "n": 3,
+      "config": "E",
+      "utc": "2026-12-04T16:00Z",
+      "local": "2026-12-05 Sat 00:00 CST",
+      "expected": "offPeak",
+      "note": "周五夜溢出与周六全天重叠：并集仍为 offPeak"
+    },
+    {
+      "n": 4,
+      "config": "E",
+      "utc": "2026-12-04T23:59Z",
+      "local": "2026-12-05 Sat 07:59 CST",
+      "expected": "offPeak",
+      "note": "重叠区内"
+    },
+    {
+      "n": 5,
+      "config": "E",
+      "utc": "2026-12-05T04:00Z",
+      "local": "2026-12-05 Sat 12:00 CST",
+      "expected": "offPeak",
+      "note": "仅被周六全天覆盖"
+    },
+    {
+      "n": 6,
+      "config": "E",
+      "utc": "2026-12-06T15:59Z",
+      "local": "2026-12-06 Sun 23:59 CST",
+      "expected": "offPeak",
+      "note": "周日最后一分钟"
+    },
+    {
+      "n": 7,
+      "config": "E",
+      "utc": "2026-12-06T16:00Z",
+      "local": "2026-12-07 Mon 00:00 CST",
+      "expected": "offPeak",
+      "note": "周日夜窗口延续（SU 在 days 内），无周一凌晨空洞"
+    },
+    {
+      "n": 8,
+      "config": "E",
+      "utc": "2026-12-06T23:59Z",
+      "local": "2026-12-07 Mon 07:59 CST",
+      "expected": "offPeak",
+      "note": "窗口终点前一分钟"
+    },
+    {
+      "n": 9,
+      "config": "E",
+      "utc": "2026-12-07T00:00Z",
+      "local": "2026-12-07 Mon 08:00 CST",
+      "expected": "peak",
+      "note": "窗口终点，右开"
+    },
+    {
+      "n": 10,
+      "config": "E",
+      "utc": "2026-12-07T13:59Z",
+      "local": "2026-12-07 Mon 21:59 CST",
+      "expected": "peak",
+      "note": "白天"
+    },
+    {
+      "n": 11,
+      "config": "E",
+      "utc": "2026-12-07T14:00Z",
+      "local": "2026-12-07 Mon 22:00 CST",
+      "expected": "offPeak",
+      "note": "周一夜窗口起点"
+    },
+    {
+      "n": 12,
+      "config": "E",
+      "utc": "2026-12-07T23:59Z",
+      "local": "2026-12-08 Tue 07:59 CST",
+      "expected": "offPeak",
+      "note": "周一夜溢出到周二"
+    },
+    {
+      "n": 13,
+      "config": "E",
+      "utc": "2026-12-08T00:00Z",
+      "local": "2026-12-08 Tue 08:00 CST",
+      "expected": "peak",
+      "note": "周二 08:00，右开"
+    },
+    {
+      "n": 14,
+      "config": "F",
+      "utc": "2027-03-27T20:59Z",
+      "local": "2027-03-27 Sat 21:59 CET",
+      "expected": "peak",
+      "note": "春季：周六 21:59 CET，窗口前"
+    },
+    {
+      "n": 15,
+      "config": "F",
+      "utc": "2027-03-27T21:00Z",
+      "local": "2027-03-27 Sat 22:00 CET",
+      "expected": "offPeak",
+      "note": "春季：周六 22:00 CET，窗口起点"
+    },
+    {
+      "n": 16,
+      "config": "F",
+      "utc": "2027-03-28T00:59Z",
+      "local": "2027-03-28 Sun 01:59 CET",
+      "expected": "offPeak",
+      "note": "春季：01:59 CET，切换前一分钟"
+    },
+    {
+      "n": 17,
+      "config": "F",
+      "utc": "2027-03-28T01:00Z",
+      "local": "2027-03-28 Sun 03:00 CEST",
+      "expected": "offPeak",
+      "note": "春季：本地时刻 02:00–02:59 不存在，此刻为 03:00 CEST，仍在窗口内"
+    },
+    {
+      "n": 18,
+      "config": "F",
+      "utc": "2027-03-28T05:59Z",
+      "local": "2027-03-28 Sun 07:59 CEST",
+      "expected": "offPeak",
+      "note": "春季：07:59 CEST"
+    },
+    {
+      "n": 19,
+      "config": "F",
+      "utc": "2027-03-28T06:00Z",
+      "local": "2027-03-28 Sun 08:00 CEST",
+      "expected": "peak",
+      "note": "春季：08:00 CEST，右开"
+    },
+    {
+      "n": 20,
+      "config": "F",
+      "utc": "2027-10-30T19:59Z",
+      "local": "2027-10-30 Sat 21:59 CEST",
+      "expected": "peak",
+      "note": "秋季：周六 21:59 CEST，窗口前"
+    },
+    {
+      "n": 21,
+      "config": "F",
+      "utc": "2027-10-30T20:00Z",
+      "local": "2027-10-30 Sat 22:00 CEST",
+      "expected": "offPeak",
+      "note": "秋季：周六 22:00 CEST，窗口起点"
+    },
+    {
+      "n": 22,
+      "config": "F",
+      "utc": "2027-10-31T00:30Z",
+      "local": "2027-10-31 Sun 02:30 CEST",
+      "expected": "offPeak",
+      "note": "秋季：02:30 CEST（本地时刻第一次出现）"
+    },
+    {
+      "n": 23,
+      "config": "F",
+      "utc": "2027-10-31T01:30Z",
+      "local": "2027-10-31 Sun 02:30 CET",
+      "expected": "offPeak",
+      "note": "秋季：02:30 CET（本地时刻第二次出现，按瞬时各自判定）"
+    },
+    {
+      "n": 24,
+      "config": "F",
+      "utc": "2027-10-31T06:59Z",
+      "local": "2027-10-31 Sun 07:59 CET",
+      "expected": "offPeak",
+      "note": "秋季：07:59 CET"
+    },
+    {
+      "n": 25,
+      "config": "F",
+      "utc": "2027-10-31T07:00Z",
+      "local": "2027-10-31 Sun 08:00 CET",
+      "expected": "peak",
+      "note": "秋季：08:00 CET，右开"
+    }
+  ],
+  "invalid": [
+    {
+      "n": 1,
+      "why": "days 为空",
+      "errors": [
+        "window[0]:empty-days"
+      ],
+      "cfg": {
+        "tz": "Asia/Shanghai",
+        "offPeak": [
+          {
+            "days": [],
+            "from": "22:00",
+            "to": "08:00"
+          }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "why": "未知日名",
+      "errors": [
+        "window[0]:unknown-day"
+      ],
+      "cfg": {
+        "tz": "Asia/Shanghai",
+        "offPeak": [
+          {
+            "days": [
+              "XX"
+            ],
+            "from": "22:00",
+            "to": "08:00"
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "why": "from 等于 to（全天请用 allDay）",
+      "errors": [
+        "window[0]:from-equals-to"
+      ],
+      "cfg": {
+        "tz": "Asia/Shanghai",
+        "offPeak": [
+          {
+            "days": [
+              "MO"
+            ],
+            "from": "22:00",
+            "to": "22:00"
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "why": "时间格式错误（24:00 非法）",
+      "errors": [
+        "window[0]:bad-time"
+      ],
+      "cfg": {
+        "tz": "Asia/Shanghai",
+        "offPeak": [
+          {
+            "days": [
+              "MO"
+            ],
+            "from": "24:00",
+            "to": "08:00"
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "why": "allDay 与 from/to 并用",
+      "errors": [
+        "window[0]:allDay-with-times"
+      ],
+      "cfg": {
+        "tz": "Asia/Shanghai",
+        "offPeak": [
+          {
+            "days": [
+              "MO"
+            ],
+            "allDay": true,
+            "from": "22:00"
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "why": "未知时区",
+      "errors": [
+        "unknown-timezone"
+      ],
+      "cfg": {
+        "tz": "Mars/Olympus",
+        "offPeak": [
+          {
+            "days": [
+              "MO"
+            ],
+            "allDay": true
+          }
+        ]
+      }
+    }
+  ]
+}

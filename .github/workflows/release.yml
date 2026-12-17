@@ -1,0 +1,119 @@
+name: release
+
+# 发布流水线：
+#   - 校验文档 / lint / 单测 / 客户端 bundle / 端到端 / 发布包烟测
+#   - 生成两个包的 npm tarball 并挂到 GitHub Release
+#   - 若配置了 NPM_TOKEN secret，则发布到 npm（server + client，两个包同版本）
+#
+# 触发：推送 v* tag，或手动 workflow_dispatch。
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    name: 校验与打包
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 安装 tzdata
+        run: python3 -m pip install --quiet --disable-pip-version-check tzdata
+      - name: 文档结构
+        run: |
+          python3 scripts/check-docs.py
+          python3 scripts/r1_reference.py > /dev/null
+          python3 scripts/check-r1-fixture.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 安装服务端依赖
+        working-directory: packages/cost-ledger
+        run: npm ci --no-audit --no-fund
+      - name: 代码规范
+        working-directory: packages/cost-ledger
+        run: npm run lint
+      - name: 单元测试
+        working-directory: packages/cost-ledger
+        run: node --test
+      - name: 客户端 bundle 测试
+        run: |
+          node packages/cost-ledger-client/test/contract.test.mjs
+          node packages/cost-ledger-client/test/session-retry.test.mjs
+          node packages/cost-ledger-client/test/config-form.test.mjs
+          node packages/cost-ledger-client/test/render-shape.test.mjs
+      - name: 端到端（固定 fixture）
+        run: node scripts/e2e-fixed.mjs
+      - name: 模型目录示例校验
+        run: node scripts/validate-model-catalog.mjs packages/cost-ledger/models.example.yaml
+      - name: 发布包烟测（npm pack）
+        run: node scripts/smoke-clean-install.mjs
+      - name: 校验 tag 与包版本一致
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}" node -e "
+            const fs=require('fs');
+            for (const p of ['packages/cost-ledger/package.json','packages/cost-ledger-client/package.json']) {
+              const j=JSON.parse(fs.readFileSync(p,'utf8'));
+              if (j.version!==process.env.VERSION) { console.error(p+' version '+j.version+' != '+process.env.VERSION); process.exit(1) }
+              if (j.name!== '@wenxpro/dsh-cost-ledger' && j.name!== '@wenxpro/dsh-cost-ledger-client') { console.error('unexpected name '+j.name); process.exit(1) }
+            }
+          "
+      - name: 打包 npm tarball
+        run: |
+          mkdir -p dist
+          (cd packages/cost-ledger && npm pack --pack-destination ../../dist)
+          (cd packages/cost-ledger-client && npm pack --pack-destination ../../dist)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-tarballs
+          path: dist/*.tgz
+          retention-days: 14
+
+  github-release:
+    name: GitHub Release
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-tarballs
+          path: dist
+      - name: 创建 Release 并上传 tarball
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.tgz
+          generate_release_notes: true
+
+  npm-publish:
+    name: npm publish（有 NPM_TOKEN 时）
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - name: 安装服务端依赖
+        working-directory: packages/cost-ledger
+        run: npm ci --no-audit --no-fund
+      - name: 发布两个包
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "未配置 NPM_TOKEN，跳过 npm publish（GitHub Release 的 tarball 仍可用）"
+            exit 0
+          fi
+          (cd packages/cost-ledger && npm publish --access public --provenance=false)
+          (cd packages/cost-ledger-client && npm publish --access public --provenance=false)

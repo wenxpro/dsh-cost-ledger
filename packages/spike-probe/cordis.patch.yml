@@ -1,0 +1,7 @@
+# M0 观测探针：只读，不参与路由。
+# 安装后在 profile 里以 spike-probe 这一行出现；config.outFile 指向工作区的 .spike/（已 gitignore）。
+- insert:
+    - id: spike-probe
+      name: '@local/dsh-spike-probe'
+      config:
+        outFile: /workspace/dsh-cost-ledger/.spike/events.jsonl

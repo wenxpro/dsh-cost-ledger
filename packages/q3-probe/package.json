@@ -1,0 +1,23 @@
+{
+  "name": "@local/dsh-q3-probe",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Q-3 probe: measures per-record hour-bucket append cost for the ledger.",
+  "exports": {
+    ".": "./index.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml"
+  ],
+  "dependencies": {
+    "@deepseek-ai/dsh-storage-domain": "*",
+    "zod": "*"
+  }
+}
